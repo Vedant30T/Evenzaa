@@ -16,6 +16,14 @@ exports.adminLogin = (req, res) => {
   try {
     const { username, password } = req.body
 
+    console.log("========== ADMIN DEBUG ==========")
+    console.log("Received username:", username)
+    console.log("ENV username loaded:", !!process.env.ADMIN_USERNAME)
+    console.log("ENV password loaded:", !!process.env.ADMIN_PASSWORD)
+    console.log("Username match:", username === ADMIN.username)
+    console.log("Password match:", password === ADMIN.password)
+    console.log("=================================")
+
     if (
       username !== ADMIN.username ||
       password !== ADMIN.password
@@ -31,13 +39,15 @@ exports.adminLogin = (req, res) => {
       { expiresIn: "7d" }
     )
 
-    res.json({
+    return res.json({
       success: true,
       token,
     })
+
   } catch (err) {
     console.error("ADMIN LOGIN ERROR:", err)
-    res.status(500).json({
+
+    return res.status(500).json({
       message: "Server error during admin login",
     })
   }

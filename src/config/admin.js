@@ -1,4 +1,4 @@
 export const ADMIN = {
   username: "admin",
-  password: "evenzaa@123"
+  password: "admin@123"
 }

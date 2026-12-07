@@ -2,7 +2,11 @@ const express = require("express")
 const cors = require("cors")
 const helmet = require("helmet")
 const rateLimit = require("express-rate-limit")
-require("dotenv").config()
+const path = require("path")
+
+require("dotenv").config({
+  path: path.join(__dirname, ".env")
+})
 const app = express()
 
 const sequelize = require("./db")
