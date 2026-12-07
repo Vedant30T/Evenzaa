@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { MapPin, CheckCircle, XCircle } from "lucide-react"
 
-const BOOKING_API = "http://localhost:5000/api/bookings"
+const BOOKING_API = `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/bookings`
 
 export default function VendorBookings() {
   const [vendor, setVendor] = useState(null)

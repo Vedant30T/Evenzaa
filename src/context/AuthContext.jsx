@@ -6,8 +6,9 @@ import { useRouter, usePathname } from "next/navigation"
 const AuthContext = createContext()
 
 /* ================= API BASE ================= */
-const AUTH_API = "http://localhost:5000/api/auth"
-const VENDOR_API = "http://localhost:5000/api/vendor"
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const AUTH_API = `${API_BASE}/api/auth`
+const VENDOR_API = `${API_BASE}/api/vendor`
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)

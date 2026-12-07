@@ -14,10 +14,10 @@ import {
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 
-const VENDOR_API = "http://localhost:5000/api/vendor"
-const ADMIN_API = "http://localhost:5000/api/admin"
-const AUTH_API = "http://localhost:5000/api/auth"
-
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const VENDOR_API = `${API_BASE}/api/vendor`
+const ADMIN_API = `${API_BASE}/api/admin`
+const AUTH_API = `${API_BASE}/api/auth`
 // 🔐 JWT FORMAT CHECK
 const isValidJWT = (token) => {
   if (!token || typeof token !== "string") return false

@@ -27,8 +27,8 @@ import {
 import { useRouter } from "next/navigation"
 import { useAuth } from "../../../context/AuthContext"
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const BOOKING_API = `${API_BASE}/api/bookings`
 
 export default function VendorDash() {
   const router = useRouter()

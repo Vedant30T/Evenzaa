@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { CreditCard, Landmark, Smartphone } from "lucide-react"
 
-const API_BASE = "http://localhost:5000"
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
 
 export default function VendorPayment() {
   const { id } = useParams()

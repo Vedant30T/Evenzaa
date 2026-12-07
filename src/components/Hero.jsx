@@ -177,15 +177,12 @@ animate()
     )
   }, [])
   useEffect(() => {
-  if (!search || search.length < 2) {
-    setVendors([])
-    return
-  }
+if (!search || search.length < 2) return
 
   const fetchSearch = async () => {
     try {
       const res = await fetch(
-        `http://localhost:5000/api/vendor/search?q=${search}`
+        `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/vendor/search?q=${search}`
       )
       const data = await res.json()
       setVendors(data)
@@ -313,7 +310,11 @@ animate()
                 onFocus={() => setFocus(true)}
                 onBlur={() => setFocus(false)}
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  const value = e.target.value
+                  setSearch(value)
+                  if (value.length < 2) setVendors([])
+                }}
                 placeholder="Search vendors or events"
                 className="input"
               />

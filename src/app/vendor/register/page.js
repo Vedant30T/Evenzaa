@@ -3,7 +3,8 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 
-const API = "http://localhost:5000/api/vendor"
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const API = `${API_BASE}/api/vendor`
 
 export default function VendorRegister() {
   const router = useRouter()

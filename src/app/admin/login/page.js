@@ -6,7 +6,8 @@ import { useState } from "react"
 import { ShieldCheck } from "lucide-react"
 import { useAuth } from "../../../context/AuthContext"
 
-const ADMIN_API = "http://localhost:5000/api/admin"
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+const ADMIN_API = `${API_BASE}/api/admin`
 
 export default function AdminLogin() {
   const [f, setF] = useState({})
