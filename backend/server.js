@@ -139,29 +139,15 @@ app.use((err, req, res, next) => {
 })
 
 // ================= DB (SAFE MODE – UPDATED) =================
-;(async () => {
+app.get("/health/db", async (req, res) => {
   try {
-    // ✅ ONLY AUTHENTICATE (SAFE FOR PRODUCTION)
     await sequelize.authenticate()
-    console.log("✅ MySQL connection authenticated")
-
-    /**
-     * ❌ DANGEROUS IN EXISTING DB
-     * Keeping this commented for safety.
-     * Use ONLY when you intentionally change schema.
-     */
-    
-    await sequelize.sync({
-      alter: true,
-      logging: console.log,
-    })
-    console.log("✅ MySQL Connected & Tables Synced")
-    
-
-  } catch (err) {
-    console.error("❌ DB CONNECTION ERROR:", err)
+    res.json({ status: "OK", database: "connected" })
+  } catch (error) {
+    console.error("DB health check failed:", error.original?.code || error.name)
+    res.status(503).json({ status: "ERROR", database: "unavailable" })
   }
-})()
+})
 
 // ================= START =================
 const PORT = process.env.PORT || 5000
