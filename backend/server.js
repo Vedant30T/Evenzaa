@@ -43,7 +43,7 @@ app.use(limiter)
 // ================= CORE =================
 app.use(
   cors({
-    origin: ["http://localhost:3000"],
+    origin: ["http://localhost:3000", "https://evenzaa-eayu.vercel.app"],
     credentials: true,
   })
 )
